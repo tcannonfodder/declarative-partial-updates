@@ -17,7 +17,14 @@ app.get('/', (req, res) => {
 
 app.post('/fetch-loaded', multer().none(), (req, res) => {
   console.debug(req.body)
-  res.render('fetch-loaded', {name: req.body.name})
+  const acceptsStreamedResponse = req.accepts("vnd.streamed-response")
+  console.debug(acceptsStreamedResponse)
+
+  if(acceptsStreamedResponse) {
+    res.render('fetch-loaded', {name: req.body.name})
+  } else {
+    res.render("fallback", {name: req.body.name})
+  }
 });
 
 app.listen(port, () => {
