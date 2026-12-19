@@ -4,19 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title></title>
+  <script src="/client.js" type="module"></script>
 </head>
 <body>
-  <p>Hello there</p>
+  <stream-target id="example-fetched">
+    <p>Hello there</p>
 
-  <div>
-    <?marker name="placeholder">
-  </div>
+    <div>
+      <?marker name="placeholder">
+    </div>
 
-  <?start name="another-placeholder">
-    <em>Loading…</em>
-  <?end>
+    <?start name="another-placeholder">
+      <em>Loading…</em>
+    <?end>
 
-  <?marker name="fetch-loaded">
+
+    <?marker name="fetch-loaded">
+  </stream-target>
 
   <?start name="element-that-can-be-updated">
     <section>
@@ -24,19 +28,19 @@
     </section>
   <?end>
 
-  <declarative-partial-fetch>
+  <streamed-response target="example-fetched">
     <form action="/fetch-loaded" method="post">
       <input name="name">
       <button type="submit">Enter</button>
     </form>
-  </declarative-partial-fetch>
+  </streamed-response>
 
   <template for="placeholder">
-    Here is some <em>HTML content</em>!
+    Here is some <em>HTML content</em> cool!
   </template>
 
   <template for="another-placeholder">
-    Here is some other <em>HTML content</em>!
+    Here is some other <strong>HTML content</strong>!
   </template>
 </body>
 </html>

@@ -1,5 +1,6 @@
 import ejs from 'ejs';
 import express from 'express';
+import multer from 'multer';
 
 const app = express();
 const port = 3000;
@@ -14,8 +15,7 @@ app.get('/', (req, res) => {
   res.render('index')
 });
 
-app.post('/fetch-loaded', (req, res) => {
-  console.debug(req.headers)
+app.post('/fetch-loaded', multer().none(), (req, res) => {
   console.debug(req.body)
   res.render('fetch-loaded', {name: req.body.name})
 });
