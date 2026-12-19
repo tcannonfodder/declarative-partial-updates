@@ -11,16 +11,19 @@ app.set('view engine', 'ejs');
 app.use(express.json()); // for parsing application/json
 app.use(express.urlencoded({ extended: true })); // for parsing application/x-www-form-urlencoded
 
+const isStreamedResponse = function(req) {
+  const format = req.accepts(["application/vnd.streamed-response+html", "html"])
+  console.debug(format)
+  return format == "application/vnd.streamed-response+html"
+}
+
 app.get('/', (req, res) => {
   res.render('index')
 });
 
 app.post('/fetch-loaded', multer().none(), (req, res) => {
   console.debug(req.body)
-  const format = req.accepts(["application/vnd.streamed-response+html", "html"])
-  console.debug(format)
-
-  if (format == "application/vnd.streamed-response+html" ) {
+  if (isStreamedResponse(req)) {
     res.render('fetch-loaded', {name: req.body.name})
   } else {
     res.render("fallback", {name: req.body.name})
