@@ -10,6 +10,7 @@ app.set('view engine', 'ejs');
 
 app.use(express.json()); // for parsing application/json
 app.use(express.urlencoded({ extended: true })); // for parsing application/x-www-form-urlencoded
+const multipartEncoding = multer().none()
 
 const isStreamedResponse = function(req) {
   const format = req.accepts(["application/vnd.streamed-response+html", "html"])
@@ -21,7 +22,11 @@ app.get('/', (req, res) => {
   res.render('index')
 });
 
-app.post('/fetch-loaded-single', multer().none(), (req, res) => {
+app.post(`/fetch-loaded-multi`, multipartEncoding, (req, res) => {
+  res.render('fetch-loaded-multi', {name: req.body.name})
+})
+
+app.post('/fetch-loaded-single', multipartEncoding, (req, res) => {
   console.debug(req.body)
   if (isStreamedResponse(req)) {
     res.render('fetch-loaded-single', {name: req.body.name})

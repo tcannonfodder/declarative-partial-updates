@@ -21,6 +21,22 @@
 
 
     <?marker name="fetch-loaded-single">
+
+    <section>
+      <h2>Multi-submissions</h2>
+      <ul>
+        <?start name="fetch-loaded-multi">
+          <li><small>Waiting for submissions</small>
+        <?end>
+      </ul>
+
+      <streamed-response>
+        <form action="/fetch-loaded-multi" method="post">
+          <input name="name">
+          <button type="submit">Add</button>
+        </form>
+      </streamed-response>
+    </li>
   </stream-target>
 
   <?start name="element-that-can-be-updated">

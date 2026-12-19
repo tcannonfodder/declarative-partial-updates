@@ -13,7 +13,6 @@ const fetchAndAppend = async function(targetElement, formElement) {
 }
 
 const submitHandler = async function(event) {
-  console.debug(event)
   event.preventDefault()
   await fetchAndAppend(this.targetElement, event.target)
 }
@@ -36,7 +35,7 @@ class StreamedResponse extends HTMLElement {
   }
 
   get targetElement() {
-    return document.getElementById(this.target)
+    return document.getElementById(this.target) || this.closest(`stream-target`)
   }
 }
 
