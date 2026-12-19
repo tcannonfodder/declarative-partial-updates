@@ -1,7 +1,7 @@
 const fetchAndAppend = async function(targetElement, formElement) {
   const response = await fetch(formElement.action, {
     headers: {
-      "Accept": " application/vnd.streamed-response.html,text/html,application/xhtml+xml"
+      "Accept": " application/vnd.streamed-response+html,text/html,application/xhtml+xml"
     },
     method: formElement.method,
     body: new FormData(formElement)

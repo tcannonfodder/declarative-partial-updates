@@ -17,10 +17,10 @@ app.get('/', (req, res) => {
 
 app.post('/fetch-loaded', multer().none(), (req, res) => {
   console.debug(req.body)
-  const acceptsStreamedResponse = req.accepts("vnd.streamed-response")
-  console.debug(acceptsStreamedResponse)
+  const format = req.accepts(["application/vnd.streamed-response+html", "html"])
+  console.debug(format)
 
-  if(acceptsStreamedResponse) {
+  if (format == "application/vnd.streamed-response+html" ) {
     res.render('fetch-loaded', {name: req.body.name})
   } else {
     res.render("fallback", {name: req.body.name})

@@ -29,13 +29,23 @@
     </section>
   <?end>
 
-  <!-- <streamed-response target="example-fetched"> -->
+  <streamed-response target="example-fetched">
     <h2>Appending, only triggers once</h2>
     <form action="/fetch-loaded" method="post">
       <input name="name">
       <button type="submit">Enter</button>
     </form>
-  <!-- </streamed-response> -->
+  </streamed-response>
+
+
+  <section>
+    <h2>Example of a fallback form</h2>
+    <small>Submits to the same <code>/fetch-loaded</code> endpoint, but returns a standard HTML view</small>
+    <form action="/fetch-loaded" method="post">
+      <input name="name">
+      <button type="submit">Enter</button>
+    </form>
+  </section>
 
   <template for="placeholder">
     Here is some <em>HTML content</em> cool!
