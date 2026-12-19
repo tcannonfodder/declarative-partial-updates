@@ -7,7 +7,9 @@ const fetchAndAppend = async function(targetElement, formElement) {
     body: new FormData(formElement)
   });
 
-  response.textStream().pipeTo(targetElement.streamAppendHTMLUnsafe());
+  if(response.ok) {
+    response.textStream().pipeTo(targetElement.streamAppendHTMLUnsafe());
+  }
 }
 
 const submitHandler = async function(event) {
