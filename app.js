@@ -21,10 +21,10 @@ app.get('/', (req, res) => {
   res.render('index')
 });
 
-app.post('/fetch-loaded', multer().none(), (req, res) => {
+app.post('/fetch-loaded-single', multer().none(), (req, res) => {
   console.debug(req.body)
   if (isStreamedResponse(req)) {
-    res.render('fetch-loaded', {name: req.body.name})
+    res.render('fetch-loaded-single', {name: req.body.name})
   } else {
     res.render("fallback", {name: req.body.name})
   }

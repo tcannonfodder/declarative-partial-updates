@@ -20,7 +20,7 @@
     <?end>
 
 
-    <?marker name="fetch-loaded">
+    <?marker name="fetch-loaded-single">
   </stream-target>
 
   <?start name="element-that-can-be-updated">
@@ -31,7 +31,7 @@
 
   <streamed-response target="example-fetched">
     <h2>Appending, only triggers once</h2>
-    <form action="/fetch-loaded" method="post">
+    <form action="/fetch-loaded-single" method="post">
       <input name="name">
       <button type="submit">Enter</button>
     </form>
@@ -39,8 +39,8 @@
 
   <section>
     <h2>Example of a fallback form</h2>
-    <small>Submits to the same <code>/fetch-loaded</code> endpoint, but returns a standard HTML view</small>
-    <form action="/fetch-loaded" method="post">
+    <small>Submits to the same <code>/fetch-loaded-single</code> endpoint, but returns a standard HTML view</small>
+    <form action="/fetch-loaded-single" method="post">
       <input name="name">
       <button type="submit">Enter</button>
     </form>
