@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+<body>
+  <p>Hello there</p>
+
+  <div>
+    <?marker name="placeholder">
+  </div>
+
+  <?start name="another-placeholder">
+    <em>Loading…</em>
+  <?end>
+
+  <?marker name="fetch-loaded">
+
+  <?start name="element-that-can-be-updated">
+    <section>
+      <p>This is an element that can be updated by a <em>subsequent</em> request</p>
+    </section>
+  <?end>
+
+  <declarative-partial-fetch>
+    <form action="/fetch-loaded" method="post">
+      <input name="name">
+      <button type="submit">Enter</button>
+    </form>
+  </declarative-partial-fetch>
+
+  <template for="placeholder">
+    Here is some <em>HTML content</em>!
+  </template>
+
+  <template for="another-placeholder">
+    Here is some other <em>HTML content</em>!
+  </template>
+</body>
+</html>

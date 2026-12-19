@@ -1,12 +1,23 @@
+import ejs from 'ejs';
 import express from 'express';
 
 const app = express();
 const port = 3000;
 
 app.use(express.static('public'));
+app.set('view engine', 'ejs');
+
+app.use(express.json()); // for parsing application/json
+app.use(express.urlencoded({ extended: true })); // for parsing application/x-www-form-urlencoded
 
 app.get('/', (req, res) => {
-  res.send('Hello World!');
+  res.render('index')
+});
+
+app.post('/fetch-loaded', (req, res) => {
+  console.debug(req.headers)
+  console.debug(req.body)
+  res.render('fetch-loaded', {name: req.body.name})
 });
 
 app.listen(port, () => {
